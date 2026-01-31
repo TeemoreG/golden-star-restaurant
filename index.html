@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Star Restaurant | Banda Street, Nairobi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fefefe;
+            overflow-x: hidden;
+        }
+        
+        /* Header & Navigation */
+        .header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 1.2rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo {
+            height: 70px;
+            width: auto;
+            border-radius: 8px;
+            border: 2px solid #ffcc00;
+        }
+        
+        .restaurant-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ffcc00;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        .tagline {
+            font-size: 0.95rem;
+            color: #ddd;
+            margin-top: 0.2rem;
+        }
+        
+        .contact-info {
+            text-align: right;
+        }
+        
+        .address, .website {
+            font-size: 0.9rem;
+            color: #ccc;
+            margin-bottom: 0.3rem;
+        }
+        
+        .website a {
+            color: #ffcc00;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .website a:hover {
+            color: #ffdd44;
+            text-decoration: underline;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://i.ibb.co/nMzJmdSr/resturant.png');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 5%;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: #ffcc00;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(to right, #ffcc00, #ffaa00);
+            color: #1a1a1a;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 204, 0, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 204, 0, 0.4);
+            background: linear-gradient(to right, #ffdd44, #ffbb22);
+        }
+        
+        /* Food Gallery Section */
+        .food-gallery {
+            padding: 4rem 5%;
+            background-color: #f8f8f8;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: #2d2d2d;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #ffcc00;
+            margin: 0.5rem auto;
+            border-radius: 2px;
+        }
+        
+        .food-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto 4rem;
+        }
+        
+        .food-item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .food-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+        }
+        
+        .food-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .food-content {
+            padding: 1.5rem;
+        }
+        
+        .food-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: #2d2d2d;
+            text-align: center;
+        }
+        
+        .food-desc {
+            color: #666;
+            font-size: 1rem;
+            text-align: center;
+            line-height: 1.6;
+        }
+        
+        /* Menu Link Section */
+        .menu-section {
+            padding: 4rem 5%;
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .menu-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .menu-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: #ffcc00;
+        }
+        
+        .menu-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #ddd;
+        }
+        
+        .menu-button {
+            display: inline-block;
+            background: transparent;
+            color: #ffcc00;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid #ffcc00;
+            margin-top: 1rem;
+        }
+        
+        .menu-button:hover {
+            background: #ffcc00;
+            color: #1a1a1a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 204, 0, 0.3);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 4rem 5%;
+            background-color: #f8f8f8;
+        }
+        
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-left: 4px solid #ffcc00;
+        }
+        
+        .feature-box h3 {
+            color: #2d2d2d;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .feature-box i {
+            color: #ffcc00;
+        }
+        
+        .feature-box p {
+            color: #666;
+            line-height: 1.7;
+        }
+        
+        /* Payment Methods Section */
+        .payment-section {
+            padding: 4rem 5%;
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .payment-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .payment-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: #ffcc00;
+        }
+        
+        .payment-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #ddd;
+        }
+        
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .payment-method {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            min-width: 180px;
+            border: 1px solid rgba(255, 204, 0, 0.2);
+        }
+        
+        .payment-method i {
+            font-size: 2rem;
+            color: #ffcc00;
+            margin-bottom: 1rem;
+        }
+        
+        .payment-method h4 {
+            color: #ffcc00;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Contact Form Section */
+        .contact-section {
+            padding: 4rem 5%;
+            background-color: #f8f8f8;
+        }
+        
+        .form-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        
+        .form-header {
+            background: linear-gradient(135deg, #ffcc00 0%, #ffaa00 100%);
+            padding: 2rem;
+            text-align: center;
+            color: #1a1a1a;
+        }
+        
+        .form-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: #ddd;
+            padding: 3rem 5% 2rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 2rem;
+        }
+        
+        .footer-logo {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-logo img {
+            height: 80px;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+        }
+        
+        .footer-links {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-links h4 {
+            color: #ffcc00;
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.7rem;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #ffcc00;
+        }
+        
+        .footer-contact {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-contact h4 {
+            color: #ffcc00;
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-icon {
+            color: #ffcc00;
+            margin-right: 0.8rem;
+            margin-top: 0.2rem;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #333;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .contact-info {
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-methods {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="https://i.ibb.co/Nzc12G5/366441906-199503619771146-2457626318855539694-n-1.jpg" alt="Golden Star Restaurant Logo" class="logo">
+                <div>
+                    <h1 class="restaurant-name">Golden Star Restaurant</h1>
+                    <p class="tagline">Order & Pay directly from your table</p>
+                </div>
+            </div>
+            <div class="contact-info">
+                <p class="address"><i class="fas fa-map-marker-alt"></i> 📍 Banda Street, Nairobi</p>
+                <p class="website"><i class="fas fa-globe"></i> 🌐 <a href="https://goldenstar.co.ke" target="_blank">goldenstar.co.ke</a></p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Authentic Flavors, Modern Convenience</h1>
+            <p>At Golden Star Restaurant, we serve traditional cuisine with a contemporary twist. Experience the rich flavors of Nairobi right at your table.</p>
+            <a href="#menu" class="cta-button">View Our Menu</a>
+        </div>
+    </section>
+
+    <!-- Food Gallery Section -->
+    <section class="food-gallery">
+        <h2 class="section-title">Our Signature Dishes</h2>
+        <p class="food-subtitle">Discover the culinary excellence that has made Golden Star Restaurant a favorite in Nairobi. Each dish is prepared with fresh, locally sourced ingredients and traditional cooking techniques.</p>
+        
+        <div class="gallery-grid">
+            <div class="food-item">
+                <img src="https://i.ibb.co/cS7WmRfL/Screenshot-2026-01-31-133454.png" alt="Traditional Breakfast Platter" class="food-img">
+                <div class="food-content">
+                    <h3 class="food-title">Hearty Breakfast Platter</h3>
+                    <p class="food-desc">Start your day with our signature breakfast featuring freshly prepared mandazi, eggs, sausage, and authentic Kenyan coffee.</p>
+                </div>
+            </div>
+            
+            <div class="food-item">
+                <img src="https://i.ibb.co/GQrsvV4X/Screenshot-2026-01-31-133441.png" alt="Grilled Meat Selection" class="food-img">
+                <div class="food-content">
+                    <h3 class="food-title">Grilled Specialties</h3>
+                    <p class="food-desc">Savor our expertly grilled meats and vegetables, seasoned with traditional spices and served with fresh accompaniments.</p>
+                </div>
+            </div>
+            
+            <div class="food-item">
+                <img src="https://i.ibb.co/tpPC16WD/Screenshot-2026-01-31-133418.png" alt="Traditional Kenyan Meal" class="food-img">
+                <div class="food-content">
+                    <h3 class="food-title">Traditional Kenyan Feast</h3>
+                    <p class="food-desc">Experience authentic Kenyan cuisine with our complete meal featuring ugali, sukuma wiki, and your choice of protein.</p>
+                </div>
+            </div>
+            
+            <div class="food-item">
+                <img src="https://i.ibb.co/nMzJmdSr/resturant.png" alt="Restaurant Dining Experience" class="food-img">
+                <div class="food-content">
+                    <h3 class="food-title">Complete Dining Experience</h3>
+                    <p class="food-desc">Enjoy our full restaurant experience with carefully curated dishes that showcase the best of local and international flavors.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Link Section -->
+    <section class="menu-section" id="menu">
+        <div class="menu-container">
+            <h2>Explore Our Full Digital Menu</h2>
+            <p>Browse our extensive selection of breakfast items, main courses, desserts, and beverages. Order directly from your table with our convenient digital menu system.</p>
+            <a href="https://teemoreg.github.io/web-menu/" target="_blank" class="menu-button">
+                <i class="fas fa-utensils"></i> View Full Menu & Order Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="features-container">
+            <h2 class="section-title">Modern Dining Experience</h2>
+            <p class="food-subtitle">At Golden Star Restaurant, we combine traditional hospitality with modern convenience to create the perfect dining experience.</p>
+            
+            <div class="features-grid">
+                <div class="feature-box">
+                    <h3><i class="fas fa-mobile-alt"></i> Table-Side Ordering</h3>
+                    <p>Skip the wait and order directly from your table using our digital menu. Browse our full selection, customize your order, and send it straight to our kitchen.</p>
+                </div>
+                
+                <div class="feature-box">
+                    <h3><i class="fas fa-clock"></i> Faster Service</h3>
+                    <p>With direct table ordering, your food is prepared immediately after you order. No waiting for waitstaff to take your order or process payments.</p>
+                </div>
+                
+                <div class="feature-box">
+                    <h3><i class="fas fa-concierge-bell"></i> Traditional Hospitality</h3>
+                    <p>Enjoy the warm, personalized service that Golden Star Restaurant is known for, combined with the efficiency of modern technology.</p>
+                </div>
+                
+                <div class="feature-box">
+                    <h3><i class="fas fa-utensils"></i> Chef's Specials Daily</h3>
+                    <p>Our chefs create daily specials using the freshest seasonal ingredients. Ask about today's special when you visit!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Methods Section -->
+    <section class="payment-section">
+        <div class="payment-container">
+            <h2>Easy & Secure Payments</h2>
+            <p>We support multiple payment methods for your convenience. Pay securely from your table and your order is sent directly to our kitchen.</p>
+            
+            <div class="payment-methods">
+                <div class="payment-method">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h4>M-Pesa</h4>
+                    <p>STK Push & Till</p>
+                </div>
+                
+                <div class="payment-method">
+                    <i class="fas fa-credit-card"></i>
+                    <h4>Card Payments</h4>
+                    <p>Visa & Mastercard</p>
+                </div>
+                
+                <div class="payment-method">
+                    <i class="fas fa-university"></i>
+                    <h4>Bank Transfer</h4>
+                    <p>Direct to account</p>
+                </div>
+                
+                <div class="payment-method">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h4>Cash</h4>
+                    <p>At the counter</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact-section">
+        <h2 class="section-title">Make a Reservation</h2>
+        <p class="food-subtitle">Book your table in advance or get in touch with us for catering inquiries and special events.</p>
+        
+        <div class="form-container">
+            <div class="form-header">
+                <h3>Contact Golden Star Restaurant</h3>
+                <p>We'll respond to your inquiry within 24 hours</p>
+            </div>
+            <iframe
+                src="https://api.leadconnectorhq.com/widget/form/Uhp1VeRDOjpE6kTJgRa5"
+                style="width:100%;height:500px;border:none;"
+                id="inline-Uhp1VeRDOjpE6kTJgRa5"
+                title="Contact Golden Star Restaurant">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="https://i.ibb.co/Nzc12G5/366441906-199503619771146-2457626318855539694-n-1.jpg" alt="Golden Star Restaurant Logo">
+                <p>Golden Star Restaurant offers authentic cuisine with modern convenience at the heart of Nairobi. Experience traditional flavors with contemporary service.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#menu">Order Menu</a></li>
+                    <li><a href="#gallery">Our Food</a></li>
+                    <li><a href="https://goldenstar.co.ke" target="_blank">Our Website</a></li>
+                    <li><a href="#contact">Make a Reservation</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h4>Contact Info</h4>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt contact-icon"></i>
+                    <div>
+                        <p><strong>Address:</strong><br>Banda Street, Nairobi, Kenya</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-globe contact-icon"></i>
+                    <div>
+                        <p><strong>Website:</strong><br><a href="https://goldenstar.co.ke" target="_blank">goldenstar.co.ke</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-utensils contact-icon"></i>
+                    <div>
+                        <p><strong>Order Online:</strong><br><a href="https://teemoreg.github.io/web-menu/" target="_blank">View Digital Menu</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2026 Golden Star Restaurant. All rights reserved. | Fresh Food • Fast Service • Direct Table Ordering</p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem;">Payment Methods: M-Pesa • Till Payments • Bank Transfer • Cash</p>
+        </div>
+    </footer>
+
+    <!-- Form Embed Script -->
+    <script src="https://link.msgsndr.com/js/form_embed.js"></script>
+</body>
+</html>
